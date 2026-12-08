@@ -5,6 +5,10 @@ import Footer from '@/components/Footer';
 import CosmicBadge from '@/components/CosmicBadge';
 import { getLocations, getMetafieldValue } from '@/lib/cosmic';
 
+// getLocations() reads the preview cookie via cookies(), which is a dynamic API
+// and cannot run while prerendering (e.g. /_not-found). Render dynamically instead.
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
   title: 'My Restaurant | Modern Prime Steakhouse',
   description:
