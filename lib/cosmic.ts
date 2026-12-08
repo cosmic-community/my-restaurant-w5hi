@@ -108,6 +108,7 @@ export async function getLocations(): Promise<Location[]> {
     if (hasStatus(error) && error.status === 404) {
       return [];
     }
+    console.error('getLocations failed:', error);
     throw new Error('Failed to fetch locations');
   }
 }
